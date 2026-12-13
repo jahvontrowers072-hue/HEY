@@ -811,3 +811,10 @@ form.qf.sent .ck-tick{animation:draw 350ms var(--ease-out) .55s forwards}
   .brand img,.nav.scrolled .brand img{width:104px}
   .nav-cta .btn-sm{padding:10px 8px}
 }
+
+/* Designer credit (kept quiet on purpose) */
+.made-by{margin-top:18px;font-size:.74rem;color:var(--fg-3);letter-spacing:.01em}
+.made-by a{color:var(--fg-3);text-decoration:underline;text-decoration-color:rgba(255,255,255,.18);text-underline-offset:3px;transition:color .2s}
+.made-by a:hover{color:var(--fg-2)}
+.foot-bot a.made-by-foot{opacity:.75}
+.foot-bot a.made-by-foot:hover{opacity:1}
