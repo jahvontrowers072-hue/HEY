@@ -543,6 +543,18 @@ var showModal = function(){};
       showModal("thanks", "/thank-you");
     }
 
+    // Phone alert (ntfy) runs on its own, next to Formspree. Any failure here is ignored,
+    // so it can never block the email or show the customer an error.
+    if(location.protocol !== "file:" && !data.company){
+      try {
+        fetch("/api/notify", {
+          method:"POST", keepalive:true,
+          headers:{ "Content-Type":"application/json" },
+          body: JSON.stringify(data)
+        }).catch(function(){});
+      } catch(e){}
+    }
+
     if(FORM_ENDPOINT){
       var toFormspree = FORM_ENDPOINT === FORMSPREE_URL;
       // Formspree: readable labels in the email, reply goes straight to the customer,
